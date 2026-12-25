@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>LUNAR X × CINXR | Cyber Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">LUNAR <span>X</span><small>× CINXR</small></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="tools">⌘ All tools</button>
+    <button class="nav" data-page="favorites">☆ Favorites</button>
+    <button class="nav" data-page="terminal">>_ Terminal</button>
+    <button class="nav" data-page="history">◷ History</button>
+    <div class="side-label">CATEGORIES</div>
+    <div id="categoryNav"></div>
+    <div class="side-bottom">
+      <span class="online-dot"></span> SYSTEM ONLINE
+      <small>LUNAR X × CINXR v1.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn">☰</button>
+      <div class="breadcrumb">LUNAR X <span>/</span> CINXR</div>
+      <div class="top-right">
+        <span class="online-dot"></span>
+        <span class="status-text">LOCAL SYSTEM</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">ADVANCED CYBERSECURITY TOOLKIT</div>
+      <pre class="ascii">██╗     ██╗   ██╗███╗   ██╗ █████╗ ██████╗
+██║     ██║   ██║████╗  ██║██╔══██╗██╔══██╗
+██║     ██║   ██║██╔██╗ ██║███████║██████╔╝
+██║     ██║   ██║██║╚██╗██║██╔══██║██╔══██╗
+███████╗╚██████╔╝██║ ╚████║██║  ██║██║  ██║
+╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
+      <pre class="ascii cinxr"> ██████╗██╗███╗   ██╗██╗  ██╗██████╗
+██╔════╝██║████╗  ██║╚██╗██╔╝██╔══██╗
+██║     ██║██╔██╗ ██║ ╚███╔╝ ██████╔╝
+██║     ██║██║╚██╗██║ ██╔██╗ ██╔══██╗
+╚██████╗██║██║ ╚████║██╔╝ ██╗██║  ██║
+ ╚═════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
+      <h1>LUNAR X <span>×</span> CINXR</h1>
+      <p>TWO IDENTITIES. ONE CYBER LAB.</p>
+    </section>
+
+    <section id="dashboard" class="page">
+      <div class="section-head">
+        <div><div class="eyebrow">OVERVIEW</div><h2>Dashboard</h2></div>
+        <span class="live">● LIVE</span>
+      </div>
+      <div class="stats">
+        <article class="stat"><span>AVAILABLE TOOLS</span><strong id="toolCount">35</strong><small>Educational modules</small></article>
+        <article class="stat"><span>FAVORITES</span><strong id="favCount">0</strong><small>Saved locally</small></article>
+        <article class="stat"><span>OPERATIONS</span><strong id="runCount">0</strong><small>Local executions</small></article>
+        <article class="stat"><span>SYSTEM STATUS</span><strong class="green">ONLINE</strong><small>Browser runtime</small></article>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Featured tools</h2></div><button class="text-btn" data-goto="tools">VIEW ALL →</button></div>
+      <div id="featured" class="tool-grid"></div>
+      <div class="section-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Latest operations</h2></div></div>
+      <div class="panel" id="recent">No operations yet.</div>
+    </section>
+
+    <section id="tools" class="page hidden">
+      <div class="section-head"><div><div class="eyebrow">TOOL DIRECTORY</div><h2>All tools</h2></div><span class="muted">35 MODULES</span></div>
+      <input id="search" class="search" placeholder="⌕ Search tools...">
+      <div id="toolGrid" class="tool-grid"></div>
+    </section>
+
+    <section id="favorites" class="page hidden">
+      <div class="eyebrow">YOUR COLLECTION</div><h2>Favorites</h2>
+      <div id="favoriteGrid" class="tool-grid"></div>
+    </section>
+
+    <section id="terminal" class="page hidden">
+      <div class="eyebrow">LOCAL COMMAND INTERFACE</div><h2>Terminal</h2>
+      <div class="terminal">
+        <div class="terminal-head"><span>● ● ●</span><span>lunar@cinxr:~</span><button id="clearTerminal">CLEAR</button></div>
+        <div id="terminalOutput" class="terminal-output">LUNAR X × CINXR [Version 1.0]
+Educational cybersecurity environment.
+Type 'help' to see available commands.</div>
+        <form id="terminalForm"><label>lunar@cinxr:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="Enter command..."></form>
+      </div>
+    </section>
+
+    <section id="history" class="page hidden">
+      <div class="eyebrow">LOCAL RECORDS</div><h2>Operation history</h2>
+      <div class="panel" id="historyList">No history available.</div>
+      <button id="clearHistory" class="danger-btn">CLEAR HISTORY</button>
+    </section>
+
+    <section id="toolPage" class="page hidden">
+      <button class="back-btn" id="backTools">← BACK TO TOOLS</button>
+      <div class="tool-heading">
+        <div><div class="eyebrow" id="toolCategory">MODULE</div><h2 id="toolTitle">Tool</h2><p id="toolDescription" class="muted"></p></div>
+        <button id="favoriteBtn" class="favorite-btn">☆ SAVE</button>
+      </div>
+      <div class="panel tool-workspace">
+        <label id="inputLabel" for="toolInput">INPUT</label>
+        <textarea id="toolInput" rows="7" placeholder="Enter your input here..."></textarea>
+        <div id="extraControls"></div>
+        <div class="actions">
+          <button id="runTool" class="primary-btn">▶ EXECUTE</button>
+          <button id="clearInput" class="secondary-btn">CLEAR</button>
+          <button id="copyOutput" class="secondary-btn">COPY RESULT</button>
+        </div>
+        <label>OUTPUT</label>
+        <pre id="toolOutput" class="output">Waiting for execution...</pre>
+        <div id="toolNotice" class="notice">All operations are performed locally when possible.</div>
+      </div>
+    </section>
+
+    <footer>LUNAR X × CINXR · CYBERSECURITY LAB · EDUCATIONAL USE</footer>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
